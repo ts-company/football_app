@@ -30,13 +30,13 @@ class TeamProvider with ChangeNotifier {
     _isLoading = false;
     notifyListeners();
   }
-
+  // Select a team to view details or challenge
   void selectTeam(int teamId) {
     final index = _teams.indexWhere((team) => team.id == teamId);
     _selectedTeam = index != -1 ? _teams[index] : null;
     notifyListeners();
   }
-
+   // Update team stats after a match result
   void updateTeamStats(int teamId, bool won) {
     final index = _teams.indexWhere((team) => team.id == teamId);
     if (index != -1) {
